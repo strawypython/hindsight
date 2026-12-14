@@ -1,5 +1,5 @@
 /* Boot, routing, chrome, theme and reminders. */
-import { S, init, dueItems, settings, setSetting } from './store.js';
+import { S, init, dueItems, settings, setSetting, requestPersistence } from './store.js';
 import { $, $$, esc, reducedMotion } from './ui.js';
 import * as V from './views.js';
 import { startSky } from './sky.js';
@@ -112,15 +112,19 @@ function chrome(name) {
         ${link('#/settings', 'settings', 'Settings')}
         <a class="btn primary small" href="#/write">Write</a>
       </nav>
+      <nav class="top-extra" aria-label="More">
+        <a href="#/year" class="icon-link ${name === 'year' ? 'current' : ''}" aria-label="Your year" ${name === 'year' ? 'aria-current="page"' : ''}>${icon('year')}</a>
+        <a href="#/settings" class="icon-link ${name === 'settings' ? 'current' : ''}" aria-label="Settings" ${name === 'settings' ? 'aria-current="page"' : ''}>${icon('settings')}</a>
+      </nav>
       ${inkButton()}
     </div>`;
   tabs.innerHTML = `
     <nav class="tab-nav" aria-label="Main">
-      ${link('#/home', 'home', 'Home', badge)}
+      ${link('#/home', 'home', 'Home')}
       ${link('#/library', 'library', 'Library')}
       <a href="#/write" class="tab-write" aria-label="Write a page">${icon('write')}</a>
+      ${link('#/looks', 'looks', 'Second looks', badge)}
       ${link('#/worries', 'worries', 'Worries')}
-      ${link('#/settings', 'settings', 'More')}
     </nav>`;
 }
 
@@ -238,6 +242,7 @@ async function main() {
 
   try {
     await init();
+    requestPersistence();
   } catch (e) {
     document.getElementById('view').innerHTML = `<div class="page"><div class="empty"><h2>Hindsight can't open its storage</h2><p>Your browser is blocking local storage, which is where pages are kept. This often happens in private browsing. Try a regular window.</p></div></div>`;
     return;

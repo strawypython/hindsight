@@ -202,6 +202,7 @@ export async function saveEntry(e) {
   else S.entries.push(e);
   S.entries.sort((a, b) => b.createdAt - a.createdAt);
   window.dispatchEvent(new Event('hs:changed'));
+  requestPersistence(); // after a page is saved the data is worth protecting
   return e;
 }
 
@@ -514,4 +515,16 @@ export function setSetting(k, v) {
   localStorage.setItem('hs.settings', JSON.stringify(s));
   if (k === 'theme') localStorage.setItem('hs.theme', v);
   return s;
+}
+
+/* Ask the browser to keep this site's storage instead of clearing it when space is tight or the site goes unused.
+   A refresh never erases IndexedDB; this protects against the browser evicting it. Returns true if protected. */
+export async function requestPersistence() {
+  try {
+    if (!navigator.storage || !navigator.storage.persist) return false;
+    if (await navigator.storage.persisted()) return true;
+    return await navigator.storage.persist();
+  } catch {
+    return false;
+  }
 }

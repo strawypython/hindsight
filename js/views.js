@@ -1408,6 +1408,7 @@ export function settingsView(rerender) {
 
     <section>
       <h2>Your data</h2>
+      <p class="quiet">Your pages live in this browser. Refreshing, even a hard refresh, never erases them. They're only lost if you clear this site's data, use a private window, or the browser clears storage on a site you haven't opened in a long while (Safari can do this), so export a backup now and then. On a phone, adding Hindsight to your Home Screen protects it best.</p>
       <p class="quiet">Exports are readable files. If you've turned on encryption, exports are not encrypted, so store them somewhere safe.</p>
       <div class="actions">
         <button class="btn ghost" id="exJson" type="button">Export backup (JSON)</button>

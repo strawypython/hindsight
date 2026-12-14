@@ -1,5 +1,5 @@
 /* Offline shell. Same-origin only, stale-while-revalidate. Never touches user data (that lives in IndexedDB). */
-const VERSION = 'hindsight-v12';
+const VERSION = 'hindsight-v13';
 const SHELL = [
   './',
   'index.html',

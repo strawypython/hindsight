@@ -166,6 +166,9 @@ legend { font-weight: 620; padding: 0; margin-bottom: 0.6rem; }
 .topbar:empty { display: none; }
 .wordmark { font-family: var(--font-ui); font-weight: 680; font-stretch: 80%; font-size: 1.95rem; letter-spacing: -0.04em; text-decoration: none; }
 .top-nav { display: flex; align-items: center; gap: 1.4rem; }
+.top-extra { display: none; }
+.icon-link { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; color: var(--muted); text-decoration: none; }
+.icon-link.current, .icon-link:hover { color: var(--ink); }
 .nav-link { position: relative; display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none; color: var(--muted); font-weight: 560; padding: 0.3rem 0; border-bottom: 2px solid transparent; }
 .nav-link:hover { color: var(--ink); }
 .nav-link.current { color: var(--ink); border-bottom-color: var(--foil); }
@@ -237,6 +240,8 @@ html:not(.hide) .ink-hint { display: none; }
 
 @media (max-width: 759px) {
   .top-nav { display: none; }
+  .top-extra { display: flex; align-items: center; gap: 0.1rem; }
+  .top-right { gap: 0.3rem; }
   .topbar { padding: 0.9rem 1.25rem 0; }
   .wordmark { font-size: 1.75rem; }
   .has-chrome .tabbar { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: color-mix(in srgb, var(--bg-b) 88%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
