@@ -1,0 +1,22 @@
+{
+  "name": "Hindsight",
+  "short_name": "Hindsight",
+  "description": "A private journal where every page is sealed and future you adds a second look.",
+  "start_url": "./#/home",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#17163A",
+  "theme_color": "#17163A",
+  "categories": ["lifestyle", "health", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Write a page", "url": "./#/write" },
+    { "name": "Second looks", "url": "./#/revisit" }
+  ]
+}
